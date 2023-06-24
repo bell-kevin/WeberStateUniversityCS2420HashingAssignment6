@@ -5,6 +5,7 @@
 #include <iomanip>     // Used for setting width in printTable()
 #include <sstream>     // For stringstream, to help cast ints to strings
 #include <stdexcept>   // For throwing a std::logic_error
+#include <cmath>       // For sqrt()
 
 using std::cout;
 using std::cin;
