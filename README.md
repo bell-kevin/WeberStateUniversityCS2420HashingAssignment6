@@ -1,5 +1,6 @@
 # Homework – Closed Hashing (Hash Tables with Arrays) 
-Also known as “The Monster Hash”   Brad Peterson – Weber State University 
+Also known as “The Monster Hash”   
+Brad Peterson – Weber State University 
  
 Introduction:  
 For this assignment, we want to implement an array-based hash table.  In this assignment, the key data type and 
