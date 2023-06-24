@@ -345,7 +345,7 @@ of the data anywhere. show me the code. here's what i've got so far: #include <i
 #include <iomanip>     // Used for setting width in printTable()
 #include <sstream>     // For stringstream, to help cast ints to strings
 #include <stdexcept>   // For throwing a std::logic_error
-#include <cmath>       // For sqrt() i added this line of code
+#include <cmath>       // For sqrt <----
 
 using std::cout;
 using std::cin;
@@ -386,62 +386,6 @@ private:
   unsigned int numSlotsUsed{ 0 };
 };
 
-template <typename K, typename V>
-void HashTable<K, V>::printTable() const {
-  for (unsigned int i = 0; i < numSlots; i++) {
-    std::stringstream sstr;
-    sstr << "[" << i << "]";
-    cout << std::setw(12) << sstr.str() << " ";
-  }
-  cout << endl;
-  for (unsigned int i = 0; i < numSlots; i++) {
-    cout << std::setw(12) << keyValueArr[i].first << "|";
-  }
-  cout << endl;
-  for (unsigned int i = 0; i < numSlots; i++) {
-    cout << std::setw(12) << keyValueArr[i].second << "|";
-  }
-  cout << endl;
-  for (unsigned int i = 0; i < numSlots; i++) {
-    cout << std::setw(12) << statusArr[i] << "|";
-  }
-  cout << endl;
-}
-
-
-template <typename K, typename V>
-unsigned int HashTable<K, V>::getTotalCount() const {
-  unsigned int count = 0;
-  for (unsigned int i = 0; i < numSlots; i++) {
-    if (statusArr[i] == 1) {
-      count++;
-    }
-  }
-  return count;
-}
-
-template <typename K, typename V>
-unsigned int HashTable<K, V>::getWorstCluster() const {
-  unsigned int clusterCount = 0;
-  unsigned int maxCluster = 0;
-  for (unsigned int i = 0; i < numSlots; i++) {
-    if (statusArr[i] == 1) {
-      clusterCount++;
-    }
-    else {
-      if (clusterCount > maxCluster) {
-        maxCluster = clusterCount;
-        clusterCount = 0;
-      }
-    }
-  }
-  if (clusterCount > maxCluster) {
-    maxCluster = clusterCount;
-  }
-  return maxCluster;
-}
-
-// my code starts below this line
 template <typename K, typename V>
 HashTable<K, V>::HashTable() {
   keyValueArr = make_unique<pair<K, V>[]>(numSlots);
@@ -533,3 +477,58 @@ void HashTable<K, V>::remove(const K& key) {
   }
 }
 
+
+template <typename K, typename V>
+void HashTable<K, V>::printTable() const {
+  for (unsigned int i = 0; i < numSlots; i++) {
+    std::stringstream sstr;
+    sstr << "[" << i << "]";
+    cout << std::setw(12) << sstr.str() << " ";
+  }
+  cout << endl;
+  for (unsigned int i = 0; i < numSlots; i++) {
+    cout << std::setw(12) << keyValueArr[i].first << "|";
+  }
+  cout << endl;
+  for (unsigned int i = 0; i < numSlots; i++) {
+    cout << std::setw(12) << keyValueArr[i].second << "|";
+  }
+  cout << endl;
+  for (unsigned int i = 0; i < numSlots; i++) {
+    cout << std::setw(12) << statusArr[i] << "|";
+  }
+  cout << endl;
+}
+
+
+template <typename K, typename V>
+unsigned int HashTable<K, V>::getTotalCount() const {
+  unsigned int count = 0;
+  for (unsigned int i = 0; i < numSlots; i++) {
+    if (statusArr[i] == 1) {
+      count++;
+    }
+  }
+  return count;
+}
+
+template <typename K, typename V>
+unsigned int HashTable<K, V>::getWorstCluster() const {
+  unsigned int clusterCount = 0;
+  unsigned int maxCluster = 0;
+  for (unsigned int i = 0; i < numSlots; i++) {
+    if (statusArr[i] == 1) {
+      clusterCount++;
+    }
+    else {
+      if (clusterCount > maxCluster) {
+        maxCluster = clusterCount;
+        clusterCount = 0;
+      }
+    }
+  }
+  if (clusterCount > maxCluster) {
+    maxCluster = clusterCount;
+  }
+  return maxCluster;
+}
