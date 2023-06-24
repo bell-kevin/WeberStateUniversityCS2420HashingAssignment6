@@ -1,4 +1,58 @@
-# 
+# Homework – Closed Hashing (Hash Tables with Arrays) 
+Also known as “The Monster Hash”   Brad Peterson – Weber State University 
+ 
+Introduction:  
+For this assignment, we want to implement an array-based hash table.  In this assignment, the key data type and 
+the value data type will be a template.  Your responsibility is to support: 
+ 
+• Arrays utilizing unique pointer arrays. No linked lists allowed.   
+• The normal create/retrieve/exists/remove methods.   
+ 
+Class Overview:  
+The HashTable class is as follows:  
+//****************** 
+//The HashTable class 
+//****************** 
+ 
+template <typename K, typename V> 
+class HashTable { 
+public: 
+  HashTable(); 
+  HashTable(const unsigned int customSlots); 
+ 
+  void create(const K& key, const V& value); 
+  V retrieve(const K& key) const; 
+  V& operator[](const K& key); 
+  bool exists(const K& key) const; 
+  void remove(const K& key); 
+ 
+  void printTable() const; 
+  unsigned int getNumSlots() { return numSlots; } 
+  unsigned int getTotalCount() const; 
+  unsigned int getWorstCluster() const; 
+ 
+private: 
+ 
+  unsigned int hash(const K& key) const; 
+ 
+  unique_ptr<pair<K, V>[]> keyValueArr; 
+  unique_ptr<int[]> statusArr; 
+  unsigned int numSlots{ 20 }; 
+  unsigned int numSlotsUsed{ 0 }; 
+}; 
+ 
+ 
+Most of the public constructors, copy semantics, move semantics, and other methods are described later in this 
+document.  The last four public methods (getTable, getNumSlots, getTotalCount, getWorstCluster) are provided. 
+ 
+The private members are as follows: 
+ 
+• The hash function:   
+The hashing algorithm is below.  The logic is such that a call to hash(key) returns the bucket slot/index: 
+ template <typename K, typename V> 
+unsigned int HashTable<K, V>::hash(const K& key) const { 
+  return std::hash<K>{}(key) % numSlots; 
+
 
 
 == We're Using GitHub Under Protest ==
