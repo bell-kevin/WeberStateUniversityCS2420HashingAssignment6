@@ -5,7 +5,7 @@
 #include <iomanip>     // Used for setting width in printTable()
 #include <sstream>     // For stringstream, to help cast ints to strings
 #include <stdexcept>   // For throwing a std::logic_error
-#include <cmath>       // For sqrt()
+#include <cmath>       // For sqrt <----
 
 using std::cout;
 using std::cin;
@@ -45,6 +45,103 @@ private:
   unsigned int numSlots{ 20 };
   unsigned int numSlotsUsed{ 0 };
 };
+
+template <typename K, typename V> 
+unsigned int HashTable<K, V>::hash(const K& key) const { 
+  return std::hash<K>{}(key) % numSlots; 
+}
+
+template <typename K, typename V>
+HashTable<K, V>::HashTable() {
+  keyValueArr = make_unique<pair<K, V>[]>(numSlots);
+  statusArr = make_unique<int[]>(numSlots);
+
+  for (unsigned int i = 0; i < numSlots; i++) {
+    statusArr[i] = 0; // Set all status array elements to zero
+  }
+}
+
+template <typename K, typename V>
+HashTable<K, V>::HashTable(const unsigned int customSlots) : numSlots(customSlots) {
+  keyValueArr = make_unique<pair<K, V>[]>(numSlots);
+  statusArr = make_unique<int[]>(numSlots);
+
+  for (unsigned int i = 0; i < numSlots; i++) {
+    statusArr[i] = 0; // Set all status array elements to zero
+  }
+}
+
+template <typename K, typename V>
+void HashTable<K, V>::create(const K& key, const V& value) {
+  unsigned int index = hash(key);
+
+  while (statusArr[index] == 1) {
+    index = (index + 1) % numSlots; // Linear probing to find an open slot
+  }
+
+  keyValueArr[index].first = key;
+  keyValueArr[index].second = value;
+  statusArr[index] = 1; // Mark the slot as used
+  numSlotsUsed++;
+}
+
+template <typename K, typename V>
+V HashTable<K, V>::retrieve(const K& key) const {
+  unsigned int index = hash(key);
+
+  while (statusArr[index] != 0) {
+    if (statusArr[index] == 1 && keyValueArr[index].first == key) {
+      return keyValueArr[index].second;
+    }
+    index = (index + 1) % numSlots; // Linear probing to search for the key
+  }
+
+  throw logic_error("Key not found in hash table.");
+}
+
+template <typename K, typename V>
+V& HashTable<K, V>::operator[](const K& key) {
+  unsigned int index = hash(key);
+
+  while (statusArr[index] != 0) {
+    if (statusArr[index] == 1 && keyValueArr[index].first == key) {
+      return keyValueArr[index].second;
+    }
+    index = (index + 1) % numSlots; // Linear probing to search for the key
+  }
+
+  create(key, V{}); // Create a new key-value pair with a default-constructed value
+  return keyValueArr[index].second;
+}
+
+template <typename K, typename V>
+bool HashTable<K, V>::exists(const K& key) const {
+  unsigned int index = hash(key);
+
+  while (statusArr[index] != 0) {
+    if (statusArr[index] == 1 && keyValueArr[index].first == key) {
+      return true;
+    }
+    index = (index + 1) % numSlots; // Linear probing to search for the key
+  }
+
+  return false;
+}
+
+template <typename K, typename V>
+void HashTable<K, V>::remove(const K& key) {
+  unsigned int index = hash(key);
+
+  while (statusArr[index] != 0) {
+    if (statusArr[index] == 1 && keyValueArr[index].first == key) {
+      statusArr[index] = -1; // Mark the slot as removed
+      numSlotsUsed--;
+      return;
+    }
+    index = (index + 1) % numSlots; // Linear probing to search for the key
+  }
+}
+
 
 template <typename K, typename V>
 void HashTable<K, V>::printTable() const {
@@ -100,4 +197,3 @@ unsigned int HashTable<K, V>::getWorstCluster() const {
   }
   return maxCluster;
 }
-
